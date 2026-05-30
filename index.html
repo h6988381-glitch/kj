@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مفاجأة محمد ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#ff006e,#8338ec,#3a86ff,#ff006e);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.btn{
+    padding:20px 60px;
+    font-size:35px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    color:white;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 30px rgba(255,255,255,.4);
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+.card{
+    display:none;
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    color:white;
+    padding:40px;
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 50px rgba(255,255,255,.3);
+    animation:show 1s ease;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:scale(.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.name{
+    font-size:65px;
+    text-shadow:0 0 20px #fff;
+    margin-bottom:20px;
+}
+
+.message{
+    font-size:28px;
+    line-height:1.8;
+    min-height:120px;
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    font-size:25px;
+    animation:fly 6s linear infinite;
+}
+
+@keyframes fly{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<button class="btn" onclick="showMagic()">
+    محمد ❤️
+</button>
+
+<div class="card" id="card">
+    <div class="name">✨ محمد ✨</div>
+
+    <div class="message" id="text"></div>
+
+    <h2 style="margin-top:25px">
+        🌹 أنت شخص مميز جداً 🌹
+    </h2>
+</div>
+
+<script>
+
+const msg =
+"وجودك يصنع فرقاً، وطموحك قادر على أن يوصلك لأبعد مما تتخيل. استمر في السعي وراء أحلامك، فالأيام الجميلة ما زالت في الطريق. ❤️";
+
+function showMagic(){
+
+document.querySelector(".btn").style.display="none";
+document.getElementById("card").style.display="block";
+
+let i=0;
+let speed=45;
+
+function typing(){
+if(i<msg.length){
+document.getElementById("text").innerHTML += msg.charAt(i);
+i++;
+setTimeout(typing,speed);
+}
+}
+
+typing();
+
+for(let x=0;x<40;x++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*4+3)+"s";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+document.body.appendChild(heart);
+}
+}
+</script>
+
+</body>
+</html>
